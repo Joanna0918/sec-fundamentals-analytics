@@ -212,8 +212,8 @@
     },
     "portable_demo": {
       "build_hash": "9ea5bc89db08b0d9d60259d6435b91845ec590c7c18e0b945aba43a77b2a4bd7",
-      "business_checksum": "32fdde94f2aa358c6a1e168cf24ef869d9ff2b51775341dc026075498e716f40",
-      "file_sha256": "37ad836ca209eab4e23fc6315a3f57484948ab9f1611a059eca293dc0ed902b8",
+        "business_checksum": "ae5be47a98efadcbb1a29804d8968caf1860fad93affe5e2f097a40a06eeab92",
+        "file_sha256": "2b7b1eb936b0044b83807a5b73d04c6d21c2c2f7d73f173357558e0b520e8fde",
       "published_at": "2026-08-07T22:30:06.194207",
       "run_id": "live-2026-08-07-portable"
     }

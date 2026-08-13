@@ -186,6 +186,7 @@ def business_checksum(path: Path) -> str:
     digest = hashlib.sha256()
     connection = duckdb.connect(path.as_posix(), read_only=True)
     try:
+        connection.execute("set TimeZone = 'UTC'")
         for relation in BUSINESS_MARTS:
             available_columns = [
                 str(row[0])
