@@ -22,10 +22,12 @@ jobs:
     name: Backend, pipeline, and API
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    env:
-      SEC_DATA_ROOT: ${{ runner.temp }}/sec-data
-      DAGSTER_HOME: ${{ runner.temp }}/dagster
     steps:
+      - name: Configure isolated fixture paths
+        run: |
+          echo "SEC_DATA_ROOT=$RUNNER_TEMP/sec-data" >> "$GITHUB_ENV"
+          echo "DAGSTER_HOME=$RUNNER_TEMP/dagster" >> "$GITHUB_ENV"
+
       - name: Check out repository
         uses: actions/checkout@v6
 

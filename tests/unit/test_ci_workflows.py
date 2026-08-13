@@ -70,9 +70,14 @@ def test_normal_ci_is_fixture_only_and_read_only() -> None:
     assert set(jobs) == {"backend", "frontend"}
     backend = jobs["backend"]
     assert isinstance(backend, dict)
-    assert backend["env"] == {
-        "SEC_DATA_ROOT": "${{ runner.temp }}/sec-data",
-        "DAGSTER_HOME": "${{ runner.temp }}/dagster",
+    assert "env" not in backend
+    configure_paths = cast(list[dict[str, object]], backend["steps"])[0]
+    assert configure_paths == {
+        "name": "Configure isolated fixture paths",
+        "run": (
+            'echo "SEC_DATA_ROOT=$RUNNER_TEMP/sec-data" >> "$GITHUB_ENV"\n'
+            'echo "DAGSTER_HOME=$RUNNER_TEMP/dagster" >> "$GITHUB_ENV"\n'
+        ),
     }
     assert "SEC_USER_AGENT" not in CI_WORKFLOW.read_text(encoding="utf-8")
 

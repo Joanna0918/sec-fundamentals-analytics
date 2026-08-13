@@ -89,6 +89,7 @@ def _parquet_fingerprint(parquet_root: Path, relation: str) -> dict[str, object]
     pattern = (parquet_root / relation / "**" / "*.parquet").as_posix()
     connection = duckdb.connect()
     try:
+        connection.execute("set TimeZone = 'UTC'")
         cursor = connection.execute("select * from read_parquet(?) limit 0", [pattern])
         columns = [
             str(column[0])

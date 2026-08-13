@@ -16,6 +16,7 @@ from orchestration.publication import (
     PublicationError,
     ValidationError,
     build_candidate_database,
+    business_checksum,
     file_sha256,
     publish_candidate,
     unique_candidate_path,
@@ -143,6 +144,28 @@ def test_successful_first_publication(tmp_path: Path) -> None:
     assert build_hash == validated.build_hash
     assert business_checksum == validated.business_checksum
     assert published_at == PUBLISHED_AT.replace(tzinfo=None)
+
+
+def test_business_checksum_is_independent_of_process_timezone(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    candidate = _candidate(tmp_path / "timezone-candidate.duckdb")
+    connection = duckdb.connect(candidate.as_posix())
+    connection.execute(
+        "alter table marts.mart_company_annual add column data_freshness_at timestamptz"
+    )
+    connection.execute(
+        "update marts.mart_company_annual "
+        "set data_freshness_at = '2026-08-07 22:30:00+00'::timestamptz"
+    )
+    connection.close()
+
+    checksums = []
+    for timezone in ("America/New_York", "UTC"):
+        monkeypatch.setenv("TZ", timezone)
+        checksums.append(business_checksum(candidate))
+
+    assert checksums[0] == checksums[1]
 
 
 def test_every_refresh_gets_a_unique_candidate_path(tmp_path: Path) -> None:
