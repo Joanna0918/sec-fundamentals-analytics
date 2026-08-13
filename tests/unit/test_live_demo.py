@@ -4,11 +4,16 @@ from __future__ import annotations
 
 import json
 import shutil
+import time
 from pathlib import Path
 
 import pytest
 
-from scripts.verify_live_demo import DemoVerificationError, verify_bundle
+from scripts.verify_live_demo import (
+    DemoVerificationError,
+    logical_parquet_fingerprint,
+    verify_bundle,
+)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEMO_ROOT = PROJECT_ROOT / "demo" / "live-2026-08-07"
@@ -41,6 +46,22 @@ def test_live_demo_manifest_separates_original_and_portable_identity() -> None:
         "mart_data_quality": 0,
         "mart_metric_lineage": 0,
     }
+
+
+def test_parquet_fingerprint_is_independent_of_process_timezone(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    fingerprints = []
+    for timezone in ("America/New_York", "UTC"):
+        monkeypatch.setenv("TZ", timezone)
+        if hasattr(time, "tzset"):
+            time.tzset()
+        fingerprints.append(logical_parquet_fingerprint(DEMO_ROOT, "filings"))
+
+    assert fingerprints[0] == fingerprints[1]
+    monkeypatch.delenv("TZ", raising=False)
+    if hasattr(time, "tzset"):
+        time.tzset()
 
 
 def test_live_demo_verifier_rejects_tampered_artifact(tmp_path: Path) -> None:
