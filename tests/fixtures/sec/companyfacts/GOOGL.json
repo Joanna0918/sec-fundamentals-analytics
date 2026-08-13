@@ -1,0 +1,49 @@
+{
+  "cik": 1652044,
+  "entityName": "Alphabet Inc.",
+  "facts": {
+    "us-gaap": {
+      "Revenues": {
+        "label": "Revenues",
+        "description": "Revenue from ordinary activities.",
+        "units": {
+          "USD": [
+            {"start": "2024-01-01", "end": "2024-12-31", "val": 400, "accn": "0001652044-25-000001", "fy": 2024, "fp": "FY", "form": "10-K", "filed": "2025-02-05", "frame": "CY2024"},
+            {"start": "2025-01-01", "end": "2025-03-31", "val": 110, "accn": "0001652044-25-000002", "fy": 2025, "fp": "Q1", "form": "10-Q", "filed": "2025-04-25", "frame": "CY2025Q1"},
+            {"start": "2025-01-01", "end": "2025-12-31", "val": 480, "accn": "0001652044-26-000001", "fy": 2025, "fp": "FY", "form": "10-K", "filed": "2026-02-04", "frame": "CY2025"}
+          ]
+        }
+      },
+      "GrossProfit": {
+        "label": "Gross Profit",
+        "description": "Revenue less cost of revenue.",
+        "units": {"USD": [{"start": "2025-01-01", "end": "2025-12-31", "val": 280, "accn": "0001652044-26-000001", "fy": 2025, "fp": "FY", "form": "10-K", "filed": "2026-02-04", "frame": "CY2025"}]}
+      },
+      "OperatingIncomeLoss": {
+        "label": "Operating Income",
+        "description": "Income from operations.",
+        "units": {"USD": [{"start": "2025-01-01", "end": "2025-12-31", "val": 155, "accn": "0001652044-26-000001", "fy": 2025, "fp": "FY", "form": "10-K", "filed": "2026-02-04", "frame": "CY2025"}]}
+      },
+      "NetIncomeLoss": {
+        "label": "Net Income",
+        "description": "Net income or loss.",
+        "units": {"USD": [{"start": "2025-01-01", "end": "2025-12-31", "val": 140, "accn": "0001652044-26-000001", "fy": 2025, "fp": "FY", "form": "10-K", "filed": "2026-02-04", "frame": "CY2025"}]}
+      },
+      "ResearchAndDevelopmentExpense": {
+        "label": "Research and Development Expense",
+        "description": "Research and development expense.",
+        "units": {"USD": [{"start": "2025-01-01", "end": "2025-12-31", "val": 70, "accn": "0001652044-26-000001", "fy": 2025, "fp": "FY", "form": "10-K", "filed": "2026-02-04", "frame": "CY2025"}]}
+      },
+      "NetCashProvidedByUsedInOperatingActivities": {
+        "label": "Operating Cash Flow",
+        "description": "Net cash provided by operating activities.",
+        "units": {"USD": [{"start": "2025-01-01", "end": "2025-12-31", "val": 170, "accn": "0001652044-26-000001", "fy": 2025, "fp": "FY", "form": "10-K", "filed": "2026-02-04", "frame": "CY2025"}]}
+      },
+      "PaymentsToAcquirePropertyPlantAndEquipment": {
+        "label": "Capital Expenditures",
+        "description": "Payments to acquire property, plant and equipment.",
+        "units": {"USD": [{"start": "2025-01-01", "end": "2025-12-31", "val": 60, "accn": "0001652044-26-000001", "fy": 2025, "fp": "FY", "form": "10-K", "filed": "2026-02-04", "frame": "CY2025"}]}
+      }
+    }
+  }
+}

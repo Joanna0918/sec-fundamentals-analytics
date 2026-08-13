@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: raw_filings
+    description: View over normalized filing Parquet; no raw rows are copied into DuckDB.
+    columns:
+      - name: accession_number
+        description: SEC accession number.
+        data_tests: [not_null]
+      - name: source_snapshot
+        description: Immutable JSON snapshot path.
+        data_tests: [not_null]
+
+  - name: raw_facts
+    description: View over every structurally valid normalized SEC fact.
+    columns:
+      - name: accession_number
+        description: Filing accession that reported the fact.
+        data_tests: [not_null]
+      - name: source_content_hash
+        description: SHA-256 of the exact source snapshot bytes.
+        data_tests: [not_null]
+
+  - name: raw_rejections
+    description: View over normalization and governed-unit validation records.
+    columns:
+      - name: reason_code
+        description: Stable rejection or validation classification.
+        data_tests: [not_null]

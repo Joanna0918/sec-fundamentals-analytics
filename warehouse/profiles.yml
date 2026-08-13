@@ -1,0 +1,8 @@
+sec_fundamentals_analytics:
+  target: fixture
+  outputs:
+    fixture:
+      type: duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH', '../data/warehouse/candidate.duckdb') }}"
+      schema: main
+      threads: 4

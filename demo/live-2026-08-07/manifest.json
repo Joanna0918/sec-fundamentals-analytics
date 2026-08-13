@@ -1,0 +1,331 @@
+{
+  "artifacts": {
+    "parquet": [
+      {
+        "dataset": "facts",
+        "file_count": 5,
+        "files": [
+          {
+            "path": "parquet/facts/company_ticker=AAPL/part-00000.parquet",
+            "sha256": "34e84f756651437cb9a4360586f40d73c3e36c67756009243c096a43c231da65"
+          },
+          {
+            "path": "parquet/facts/company_ticker=AMZN/part-00000.parquet",
+            "sha256": "827cfd40335acbbc449653c047e978571c94ce165de6e0ee867feef6054c3326"
+          },
+          {
+            "path": "parquet/facts/company_ticker=GOOGL/part-00000.parquet",
+            "sha256": "8d2ff089bce9291aea20a819a9e80b03747f4e184f7302e1ab1f104d7d95da68"
+          },
+          {
+            "path": "parquet/facts/company_ticker=META/part-00000.parquet",
+            "sha256": "d3adb6fcbf09a6a9933ee908e0c6e1c61104acc2fce848a1e19629cb1e3b4b4c"
+          },
+          {
+            "path": "parquet/facts/company_ticker=MSFT/part-00000.parquet",
+            "sha256": "8d6c5c9b316defb0c48a95368d1233a3072c66a307cf35fcc9672990fef32aab"
+          }
+        ],
+        "logical_hash": "b174c3d160decb799ced0ed2b7a84a9c3493ce313b98762892157328c23ca554",
+        "row_count": 126198
+      },
+      {
+        "dataset": "filings",
+        "file_count": 5,
+        "files": [
+          {
+            "path": "parquet/filings/company_ticker=AAPL/part-00000.parquet",
+            "sha256": "c2a05ee82b93e8acd25c77646ee1fe9ff143d89f5f5ec140d93d282641854ce3"
+          },
+          {
+            "path": "parquet/filings/company_ticker=AMZN/part-00000.parquet",
+            "sha256": "5accdeae88dcf2be421fda5a76a710aa816a34e621546b5b114541e7a7b258c7"
+          },
+          {
+            "path": "parquet/filings/company_ticker=GOOGL/part-00000.parquet",
+            "sha256": "770ee907fdb0d6c4a888646caf1f2bb3101d639af9efb856bb502ab31cfcb909"
+          },
+          {
+            "path": "parquet/filings/company_ticker=META/part-00000.parquet",
+            "sha256": "8ee72e11de97e440739896f1784bd2ce651644695dc70a1f4884a4f9fd9945f2"
+          },
+          {
+            "path": "parquet/filings/company_ticker=MSFT/part-00000.parquet",
+            "sha256": "0b03570179389c9f882c9f5e9df9f8379f10598663dd5e69f0c8c7051840b4f4"
+          }
+        ],
+        "logical_hash": "e153ca0652ff4896b7b7783e81a84d8cdeaf0e3066abcf78fe7426f4a704530a",
+        "row_count": 3517
+      },
+      {
+        "dataset": "rejections",
+        "file_count": 5,
+        "files": [
+          {
+            "path": "parquet/rejections/company_ticker=AAPL/part-00000.parquet",
+            "sha256": "6d53cf57103f47ee92ddba41e2ec246d74c2e999c91356b557872cee71378d5e"
+          },
+          {
+            "path": "parquet/rejections/company_ticker=AMZN/part-00000.parquet",
+            "sha256": "a1d8a047c148e8684b15a67a870fd9ea75211fa4bc224092111f061a47d88f82"
+          },
+          {
+            "path": "parquet/rejections/company_ticker=GOOGL/part-00000.parquet",
+            "sha256": "a64f66eaa9d122de8eeb3d0ada68e0e83a21ef8272482ad400959b9cd56dcf71"
+          },
+          {
+            "path": "parquet/rejections/company_ticker=META/part-00000.parquet",
+            "sha256": "6085b655ff2683604a75af4ccfb9f133ebf5d3e02196a3c4362b9cb9714a1a49"
+          },
+          {
+            "path": "parquet/rejections/company_ticker=MSFT/part-00000.parquet",
+            "sha256": "f82c37448c46e6a01b02c3cb2bcc3da4f04f271c7d263f4c284811c4af064019"
+          }
+        ],
+        "logical_hash": "453cbf1b5ce10902080b426bf0fef386112f9fcc8a707095ff718984746a4cc0",
+        "row_count": 1504
+      }
+    ],
+    "raw": [
+      {
+        "company_cik": null,
+        "company_ticker": null,
+        "path": "raw/company_tickers_exchange/universe/2026-08-06/5399edec5fd0371d31c92a906b24e5144a2df224821c3961c5adab1b4f38f7c5.json",
+        "portable_lineage_path": "demo/live-2026-08-07/raw/company_tickers_exchange/universe/2026-08-06/5399edec5fd0371d31c92a906b24e5144a2df224821c3961c5adab1b4f38f7c5.json",
+        "retrieved_at": "2026-08-07T22:29:41.906751Z",
+        "sha256": "5399edec5fd0371d31c92a906b24e5144a2df224821c3961c5adab1b4f38f7c5",
+        "source": "company_tickers_exchange",
+        "source_url": "https://www.sec.gov/files/company_tickers_exchange.json"
+      },
+      {
+        "company_cik": "0000320193",
+        "company_ticker": "AAPL",
+        "path": "raw/companyfacts/0000320193/2026-08-06/73a86c6aedc31f77cac2ea4df5f80f0b3bd7e6eb58bb4e01444fbedf3afb9c43.json",
+        "portable_lineage_path": "demo/live-2026-08-07/raw/companyfacts/0000320193/2026-08-06/73a86c6aedc31f77cac2ea4df5f80f0b3bd7e6eb58bb4e01444fbedf3afb9c43.json",
+        "retrieved_at": "2026-08-07T22:29:43.714886Z",
+        "sha256": "73a86c6aedc31f77cac2ea4df5f80f0b3bd7e6eb58bb4e01444fbedf3afb9c43",
+        "source": "companyfacts",
+        "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json"
+      },
+      {
+        "company_cik": "0000789019",
+        "company_ticker": "MSFT",
+        "path": "raw/companyfacts/0000789019/2026-08-06/f8aae2965b20ad0df44bdf7ccbedf797d275b6b8dc030154a7a311361bb7246f.json",
+        "portable_lineage_path": "demo/live-2026-08-07/raw/companyfacts/0000789019/2026-08-06/f8aae2965b20ad0df44bdf7ccbedf797d275b6b8dc030154a7a311361bb7246f.json",
+        "retrieved_at": "2026-08-07T22:29:45.581395Z",
+        "sha256": "f8aae2965b20ad0df44bdf7ccbedf797d275b6b8dc030154a7a311361bb7246f",
+        "source": "companyfacts",
+        "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json"
+      },
+      {
+        "company_cik": "0001018724",
+        "company_ticker": "AMZN",
+        "path": "raw/companyfacts/0001018724/2026-08-06/e6aadb0da7384597dbd78f74d1379ffb7fd0829a4d2e797b6d7e442b5e1da0d7.json",
+        "portable_lineage_path": "demo/live-2026-08-07/raw/companyfacts/0001018724/2026-08-06/e6aadb0da7384597dbd78f74d1379ffb7fd0829a4d2e797b6d7e442b5e1da0d7.json",
+        "retrieved_at": "2026-08-07T22:29:44.125967Z",
+        "sha256": "e6aadb0da7384597dbd78f74d1379ffb7fd0829a4d2e797b6d7e442b5e1da0d7",
+        "source": "companyfacts",
+        "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001018724.json"
+      },
+      {
+        "company_cik": "0001326801",
+        "company_ticker": "META",
+        "path": "raw/companyfacts/0001326801/2026-08-06/ded9a9be1ed9c81cf94a4c1828a076438df6d43045a84f40ef392140ff638ccd.json",
+        "portable_lineage_path": "demo/live-2026-08-07/raw/companyfacts/0001326801/2026-08-06/ded9a9be1ed9c81cf94a4c1828a076438df6d43045a84f40ef392140ff638ccd.json",
+        "retrieved_at": "2026-08-07T22:29:45.057702Z",
+        "sha256": "ded9a9be1ed9c81cf94a4c1828a076438df6d43045a84f40ef392140ff638ccd",
+        "source": "companyfacts",
+        "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json"
+      },
+      {
+        "company_cik": "0001652044",
+        "company_ticker": "GOOGL",
+        "path": "raw/companyfacts/0001652044/2026-08-07/a017f26ee88cb4a639d1c1ddb06d53b4afe22f0ac89cabec7cd67c88919fe1c5.json",
+        "portable_lineage_path": "demo/live-2026-08-07/raw/companyfacts/0001652044/2026-08-07/a017f26ee88cb4a639d1c1ddb06d53b4afe22f0ac89cabec7cd67c88919fe1c5.json",
+        "retrieved_at": "2026-08-07T22:29:44.560004Z",
+        "sha256": "a017f26ee88cb4a639d1c1ddb06d53b4afe22f0ac89cabec7cd67c88919fe1c5",
+        "source": "companyfacts",
+        "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json"
+      },
+      {
+        "company_cik": "0000320193",
+        "company_ticker": "AAPL",
+        "path": "raw/submissions/0000320193/2026-08-06/d0967903f34d70967ff6fdb2e75ef8cf9632b43c557fa38001d8b70945007d74.json",
+        "portable_lineage_path": "demo/live-2026-08-07/raw/submissions/0000320193/2026-08-06/d0967903f34d70967ff6fdb2e75ef8cf9632b43c557fa38001d8b70945007d74.json",
+        "retrieved_at": "2026-08-07T22:29:43.553850Z",
+        "sha256": "d0967903f34d70967ff6fdb2e75ef8cf9632b43c557fa38001d8b70945007d74",
+        "source": "submissions",
+        "source_url": "https://data.sec.gov/submissions/CIK0000320193.json"
+      },
+      {
+        "company_cik": "0000789019",
+        "company_ticker": "MSFT",
+        "path": "raw/submissions/0000789019/2026-08-07/3fdd6b07aa3950609976affbb7e655f7783cb665333b42f76e73a379715aae96.json",
+        "portable_lineage_path": "demo/live-2026-08-07/raw/submissions/0000789019/2026-08-07/3fdd6b07aa3950609976affbb7e655f7783cb665333b42f76e73a379715aae96.json",
+        "retrieved_at": "2026-08-07T22:29:45.522858Z",
+        "sha256": "3fdd6b07aa3950609976affbb7e655f7783cb665333b42f76e73a379715aae96",
+        "source": "submissions",
+        "source_url": "https://data.sec.gov/submissions/CIK0000789019.json"
+      },
+      {
+        "company_cik": "0001018724",
+        "company_ticker": "AMZN",
+        "path": "raw/submissions/0001018724/2026-08-07/6d257c956f309a2a2bfbc8bb2bd58213fa61a9b5d371716d81b83d16dca6b21b.json",
+        "portable_lineage_path": "demo/live-2026-08-07/raw/submissions/0001018724/2026-08-07/6d257c956f309a2a2bfbc8bb2bd58213fa61a9b5d371716d81b83d16dca6b21b.json",
+        "retrieved_at": "2026-08-07T22:29:44.033530Z",
+        "sha256": "6d257c956f309a2a2bfbc8bb2bd58213fa61a9b5d371716d81b83d16dca6b21b",
+        "source": "submissions",
+        "source_url": "https://data.sec.gov/submissions/CIK0001018724.json"
+      },
+      {
+        "company_cik": "0001326801",
+        "company_ticker": "META",
+        "path": "raw/submissions/0001326801/2026-08-07/7d9dcab7b3bcb0e56d7ccafb4851752fc94fcd4f811e12f43c09648d07143f01.json",
+        "portable_lineage_path": "demo/live-2026-08-07/raw/submissions/0001326801/2026-08-07/7d9dcab7b3bcb0e56d7ccafb4851752fc94fcd4f811e12f43c09648d07143f01.json",
+        "retrieved_at": "2026-08-07T22:29:45.045193Z",
+        "sha256": "7d9dcab7b3bcb0e56d7ccafb4851752fc94fcd4f811e12f43c09648d07143f01",
+        "source": "submissions",
+        "source_url": "https://data.sec.gov/submissions/CIK0001326801.json"
+      },
+      {
+        "company_cik": "0001652044",
+        "company_ticker": "GOOGL",
+        "path": "raw/submissions/0001652044/2026-08-07/2e863886491f7b4da83d3268110054290449c1c53b4573b408b6554c44b0bb72.json",
+        "portable_lineage_path": "demo/live-2026-08-07/raw/submissions/0001652044/2026-08-07/2e863886491f7b4da83d3268110054290449c1c53b4573b408b6554c44b0bb72.json",
+        "retrieved_at": "2026-08-07T22:29:44.548365Z",
+        "sha256": "2e863886491f7b4da83d3268110054290449c1c53b4573b408b6554c44b0bb72",
+        "source": "submissions",
+        "source_url": "https://data.sec.gov/submissions/CIK0001652044.json"
+      }
+    ]
+  },
+  "bundle_id": "live-2026-08-07",
+  "classification": "live_sec_evidence",
+  "disclaimer": "Dated SEC evidence for reproducibility; not current data or investment advice.",
+  "publication": {
+    "original_live": {
+      "build_hash": "8d892e003b54bedd316c10f867e982ee455f52ea5382da7fb6dcc0cbacb12268",
+      "business_checksum": "615e7209ac42b94f3626d355f0f5b7d8935393bb8eaf3a3901839604cd0de799",
+      "file_sha256": "e3423fbf9ddc2e35762fa4633128aef5d70f6b6f3a48a5f989b8e4d7c2f8c15b",
+      "published_at": "2026-08-07T22:30:06.194207",
+      "run_id": "7dc228f7-5d2d-4a3b-8d44-c5940527dd6d"
+    },
+    "portable_demo": {
+      "build_hash": "9ea5bc89db08b0d9d60259d6435b91845ec590c7c18e0b945aba43a77b2a4bd7",
+      "business_checksum": "32fdde94f2aa358c6a1e168cf24ef869d9ff2b51775341dc026075498e716f40",
+      "file_sha256": "37ad836ca209eab4e23fc6315a3f57484948ab9f1611a059eca293dc0ed902b8",
+      "published_at": "2026-08-07T22:30:06.194207",
+      "run_id": "live-2026-08-07-portable"
+    }
+  },
+  "representative_observation": {
+    "accession_number": "0000950170-25-100235",
+    "derivation_method": "reported",
+    "fiscal_period": "FY",
+    "fiscal_year": 2025,
+    "metric": "revenue",
+    "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+    "ticker": "MSFT",
+    "value": "211915000000.000000000",
+    "value_source": "direct"
+  },
+  "schema_version": 1,
+  "source": {
+    "ingestion_run_id": "7dc228f7-5d2d-4a3b-8d44-c5940527dd6d",
+    "retrieval_finished_at": "2026-08-07T22:29:45.581395Z",
+    "retrieval_started_at": "2026-08-07T22:29:41.906751Z"
+  },
+  "warehouse": {
+    "companies": [
+      "AAPL",
+      "AMZN",
+      "GOOGL",
+      "META",
+      "MSFT"
+    ],
+    "coverage": {
+      "AAPL": {
+        "annual": {
+          "max_year": 2025,
+          "min_year": 2015,
+          "row_count": 11
+        },
+        "quarterly": {
+          "max_year": 2026,
+          "min_year": 2015,
+          "row_count": 44
+        }
+      },
+      "AMZN": {
+        "annual": {
+          "max_year": 2025,
+          "min_year": 2020,
+          "row_count": 6
+        },
+        "quarterly": {
+          "max_year": 2026,
+          "min_year": 2020,
+          "row_count": 21
+        }
+      },
+      "GOOGL": {
+        "annual": {
+          "max_year": 2025,
+          "min_year": 2023,
+          "row_count": 3
+        },
+        "quarterly": {
+          "max_year": 2026,
+          "min_year": 2023,
+          "row_count": 11
+        }
+      },
+      "META": {
+        "annual": {
+          "max_year": 2025,
+          "min_year": 2024,
+          "row_count": 2
+        },
+        "quarterly": {
+          "max_year": 2026,
+          "min_year": 2024,
+          "row_count": 6
+        }
+      },
+      "MSFT": {
+        "annual": {
+          "max_year": 2026,
+          "min_year": 2020,
+          "row_count": 7
+        },
+        "quarterly": {
+          "max_year": 2026,
+          "min_year": 2021,
+          "row_count": 18
+        }
+      }
+    },
+    "duplicate_grain_counts": {
+      "mart_company_annual": 0,
+      "mart_company_quarterly": 0,
+      "mart_data_quality": 0,
+      "mart_metric_lineage": 0
+    },
+    "mart_row_counts": {
+      "mart_company_annual": 29,
+      "mart_company_quarterly": 100,
+      "mart_data_quality": 40,
+      "mart_metric_lineage": 784
+    },
+    "metrics": [
+      "capital_expenditures",
+      "free_cash_flow",
+      "gross_profit",
+      "net_income",
+      "operating_cash_flow",
+      "operating_income",
+      "research_and_development_expense",
+      "revenue"
+    ]
+  }
+}

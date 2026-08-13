@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  SEC_DATA_MODE: fixtures
+  DBT_DATA_MODE: fixtures
+
+jobs:
+  backend:
+    name: Backend, pipeline, and API
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SEC_DATA_ROOT: ${{ runner.temp }}/sec-data
+      DAGSTER_HOME: ${{ runner.temp }}/dagster
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.lock
+
+      - name: Install locked Python environment
+        run: make install
+
+      - name: Check formatting, lint, and types
+        run: make lint
+
+      - name: Run Python unit tests
+        run: make test-python
+
+      - name: Run fixture pipeline integration tests
+        run: make test-integration
+
+      - name: Run API contract tests
+        run: make test-api
+
+  frontend:
+    name: Frontend tests and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24.15.0
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install locked frontend dependencies
+        run: npm --prefix frontend ci
+
+      - name: Run frontend checks and production build
+        run: make test-frontend
