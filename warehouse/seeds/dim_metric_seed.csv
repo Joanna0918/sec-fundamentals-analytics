@@ -1,0 +1,9 @@
+metric_key,display_name,definition,expected_unit,display_unit,aggregation_behavior
+revenue,Revenue,Income from ordinary activities before expenses,USD,USD millions,reported_duration
+gross_profit,Gross profit,Revenue less the direct cost of producing goods and services,USD,USD millions,reported_duration
+operating_income,Operating income,Profit from operations before non-operating items and income taxes,USD,USD millions,reported_duration
+net_income,Net income,Profit attributable after expenses and taxes,USD,USD millions,reported_duration
+research_and_development_expense,Research and development expense,Expense associated with research and development activities,USD,USD millions,reported_duration
+operating_cash_flow,Operating cash flow,Net cash provided by or used in operating activities,USD,USD millions,reported_duration
+capital_expenditures,Capital expenditures,Cash paid to acquire property plant and equipment,USD,USD millions,reported_duration
+free_cash_flow,Free cash flow,Operating cash flow minus capital expenditures,USD,USD millions,derived_difference

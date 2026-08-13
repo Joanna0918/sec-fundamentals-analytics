@@ -1,0 +1,184 @@
+{
+  "business": {
+    "golden": {
+      "api": {
+        "amzn_revenue_health": {
+          "accession_number": "0001018724-26-000001",
+          "conflicting_fact_count": 3,
+          "fiscal_year": 2025,
+          "latest_annual_value": "680.000000000",
+          "metric": "revenue",
+          "normalization_rejection_count": 0,
+          "rejected_candidate_count": 3,
+          "ticker": "AMZN",
+          "validation_status": "warning"
+        },
+        "company_count": 5,
+        "metric_count": 8,
+        "msft_annual_free_cash_flow": {
+          "accession_number": "0000789019-25-000004",
+          "derivation_method": "operating_cash_flow_minus_capital_expenditures",
+          "fiscal_period": "FY",
+          "fiscal_year": 2025,
+          "metric": "free_cash_flow",
+          "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000078901925000004/msft-20250630.htm",
+          "ticker": "MSFT",
+          "value": "135.000000000",
+          "value_source": "derived"
+        },
+        "msft_annual_revenue": {
+          "accession_number": "0000789019-25-000004",
+          "derivation_method": "reported",
+          "fiscal_period": "FY",
+          "fiscal_year": 2025,
+          "metric": "revenue",
+          "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000078901925000004/msft-20250630.htm",
+          "ticker": "MSFT",
+          "value": "520.000000000",
+          "value_source": "direct"
+        },
+        "msft_q4_revenue": {
+          "accession_number": "0000789019-25-000004",
+          "derivation_method": "annual_minus_q1_q2_q3",
+          "fiscal_period": "Q4",
+          "fiscal_year": 2025,
+          "metric": "revenue",
+          "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000078901925000004/msft-20250630.htm",
+          "ticker": "MSFT",
+          "value": "160.000000000",
+          "value_source": "derived"
+        }
+      },
+      "msft_annual": {
+        "company_ticker": "MSFT",
+        "fiscal_year": 2025,
+        "free_cash_flow": "135.000000000",
+        "operating_income": "210.000000000",
+        "revenue": "520.000000000"
+      },
+      "msft_lineage": [
+        {
+          "accession_number": "0000789019-25-000004",
+          "derivation_method": "operating_cash_flow_minus_capital_expenditures",
+          "fiscal_period": "FY",
+          "metric_key": "free_cash_flow",
+          "metric_value": "135.000000000",
+          "value_source": "derived"
+        },
+        {
+          "accession_number": "0000789019-25-000004",
+          "derivation_method": "reported",
+          "fiscal_period": "FY",
+          "metric_key": "revenue",
+          "metric_value": "520.000000000",
+          "value_source": "direct"
+        },
+        {
+          "accession_number": "0000789019-25-000004",
+          "derivation_method": "annual_minus_q1_q2_q3",
+          "fiscal_period": "Q4",
+          "metric_key": "revenue",
+          "metric_value": "160.000000000",
+          "value_source": "derived"
+        }
+      ],
+      "msft_quarterly_revenue": [
+        {
+          "fiscal_period": "Q1",
+          "revenue": "100.000000000"
+        },
+        {
+          "fiscal_period": "Q2",
+          "revenue": "120.000000000"
+        },
+        {
+          "fiscal_period": "Q3",
+          "revenue": "140.000000000"
+        },
+        {
+          "fiscal_period": "Q4",
+          "revenue": "160.000000000"
+        }
+      ],
+      "normalization_rejection": {
+        "accession_number": "0001326801-25-000001",
+        "company_ticker": "META",
+        "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "reason_code": "incompatible_mapped_unit",
+        "unit": "shares"
+      },
+      "quality_exceptions": [
+        {
+          "company_ticker": "AMZN",
+          "conflicting_fact_count": 3,
+          "derived_quarter_count": 0,
+          "metric_key": "revenue",
+          "normalization_rejection_count": 0,
+          "rejected_candidate_count": 3,
+          "validation_status": "warning"
+        },
+        {
+          "company_ticker": "META",
+          "conflicting_fact_count": 0,
+          "derived_quarter_count": 0,
+          "metric_key": "revenue",
+          "normalization_rejection_count": 1,
+          "rejected_candidate_count": 1,
+          "validation_status": "warning"
+        }
+      ]
+    },
+    "marts": {
+      "companies": [
+        "AAPL",
+        "AMZN",
+        "GOOGL",
+        "META",
+        "MSFT"
+      ],
+      "duplicate_grain_counts": {
+        "mart_company_annual": 0,
+        "mart_company_quarterly": 0,
+        "mart_data_quality": 0,
+        "mart_metric_lineage": 0
+      },
+      "metrics": [
+        "capital_expenditures",
+        "free_cash_flow",
+        "gross_profit",
+        "net_income",
+        "operating_cash_flow",
+        "operating_income",
+        "research_and_development_expense",
+        "revenue"
+      ],
+      "row_counts": {
+        "mart_company_annual": 10,
+        "mart_company_quarterly": 7,
+        "mart_data_quality": 40,
+        "mart_metric_lineage": 50
+      }
+    },
+    "parquet": {
+      "facts": {
+        "file_count": 5,
+        "logical_hash": "647d51f29db5034ff49e7ccbe9d1eda5b17b6542f3d3be2038caf4d578401bcf",
+        "row_count": 51
+      },
+      "filings": {
+        "file_count": 5,
+        "logical_hash": "d6c79327c0c34798d375dbebac5ec525f085afa5b55aacb0bc2e3acc3b552822",
+        "row_count": 25
+      },
+      "rejections": {
+        "file_count": 1,
+        "logical_hash": "7db903bf1a565ac4d9cdd4c5b70335a8581e91ffa32a6675ff3d3e8ea5464c8d",
+        "row_count": 1
+      }
+    }
+  },
+  "first_run_provenance": {
+    "observation_metadata_count": 11,
+    "raw_snapshot_count": 11
+  }
+}

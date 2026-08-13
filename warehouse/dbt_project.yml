@@ -1,0 +1,48 @@
+name: sec_fundamentals_analytics
+version: 1.0.0
+config-version: 2
+
+profile: sec_fundamentals_analytics
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  sec_fundamentals_analytics:
+    sources:
+      +schema: raw
+      +materialized: view
+    staging:
+      +schema: staging
+      +materialized: view
+    core:
+      +schema: core
+      +materialized: table
+    intermediate:
+      +schema: intermediate
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+
+seeds:
+  sec_fundamentals_analytics:
+    +schema: governance
+    dim_metric_seed:
+      +column_types:
+        metric_key: varchar
+    metric_mapping_seed:
+      +column_types:
+        company_ticker: varchar
+        metric_key: varchar
+        priority: integer
+    dim_company_seed:
+      +column_types:
+        company_cik: varchar
+        company_ticker: varchar
+    expected_company_metrics:
+      +column_types:
+        expected_value: decimal(38, 9)

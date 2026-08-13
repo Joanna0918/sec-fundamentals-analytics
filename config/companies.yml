@@ -1,0 +1,26 @@
+companies:
+  - ticker: MSFT
+    cik: "0000789019"
+    name: MICROSOFT CORP
+    exchange: Nasdaq
+    fiscal_year_end: "06-30"
+  - ticker: AAPL
+    cik: "0000320193"
+    name: Apple Inc.
+    exchange: Nasdaq
+    fiscal_year_end: "09-30"
+  - ticker: GOOGL
+    cik: "0001652044"
+    name: Alphabet Inc.
+    exchange: Nasdaq
+    fiscal_year_end: "12-31"
+  - ticker: AMZN
+    cik: "0001018724"
+    name: AMAZON COM INC
+    exchange: Nasdaq
+    fiscal_year_end: "12-31"
+  - ticker: META
+    cik: "0001326801"
+    name: Meta Platforms, Inc.
+    exchange: Nasdaq
+    fiscal_year_end: "12-31"

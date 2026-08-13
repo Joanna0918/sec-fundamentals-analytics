@@ -1,0 +1,13 @@
+company_ticker,metric_key,fiscal_year,fiscal_period,expected_value,value_source,accession_number
+MSFT,revenue,2025,Q1,100,direct,0000789019-24-000001
+MSFT,revenue,2025,Q2,120,direct,0000789019-25-000002
+MSFT,revenue,2025,Q3,140,direct,0000789019-25-000003
+MSFT,revenue,2025,Q4,160,derived,0000789019-25-000004
+MSFT,revenue,2025,FY,520,direct,0000789019-25-000004
+META,revenue,2025,Q1,105,direct,0001326801-25-000002
+META,revenue,2025,FY,450,direct,0001326801-26-000001
+MSFT,free_cash_flow,2025,FY,135,derived,0000789019-25-000004
+AAPL,free_cash_flow,2025,FY,130,derived,0000320193-25-000004
+GOOGL,free_cash_flow,2025,FY,110,derived,0001652044-26-000001
+AMZN,free_cash_flow,2025,FY,45,derived,0001018724-26-000001
+META,free_cash_flow,2025,FY,125,derived,0001326801-26-000001

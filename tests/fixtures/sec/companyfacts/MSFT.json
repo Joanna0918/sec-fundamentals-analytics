@@ -1,0 +1,53 @@
+{
+  "cik": 789019,
+  "entityName": "MICROSOFT CORP",
+  "facts": {
+    "us-gaap": {
+      "RevenueFromContractWithCustomerExcludingAssessedTax": {
+        "label": "Revenue",
+        "description": "Revenue from contracts with customers.",
+        "units": {
+          "USD": [
+            {"start": "2023-07-01", "end": "2024-06-30", "val": 500, "accn": "0000789019-24-000004", "fy": 2024, "fp": "FY", "form": "10-K", "filed": "2024-07-30", "frame": "CY2023"},
+            {"start": "2024-07-01", "end": "2024-09-30", "val": 100, "accn": "0000789019-24-000001", "fy": 2025, "fp": "Q1", "form": "10-Q", "filed": "2024-10-30", "frame": "CY2024Q3"},
+            {"start": "2024-07-01", "end": "2024-12-31", "val": 220, "accn": "0000789019-25-000002", "fy": 2025, "fp": "Q2", "form": "10-Q", "filed": "2025-01-29"},
+            {"start": "2024-10-01", "end": "2024-12-31", "val": 120, "accn": "0000789019-25-000002", "fy": 2025, "fp": "Q2", "form": "10-Q", "filed": "2025-01-29", "frame": "CY2024Q4"},
+            {"start": "2024-07-01", "end": "2025-03-31", "val": 360, "accn": "0000789019-25-000003", "fy": 2025, "fp": "Q3", "form": "10-Q", "filed": "2025-04-30"},
+            {"start": "2025-01-01", "end": "2025-03-31", "val": 140, "accn": "0000789019-25-000003", "fy": 2025, "fp": "Q3", "form": "10-Q", "filed": "2025-04-30", "frame": "CY2025Q1"},
+            {"start": "2024-07-01", "end": "2025-06-30", "val": 520, "accn": "0000789019-25-000004", "fy": 2025, "fp": "FY", "form": "10-K", "filed": "2025-07-30", "frame": "CY2024"}
+          ]
+        }
+      },
+      "GrossProfit": {
+        "label": "Gross Profit",
+        "description": "Revenue less cost of revenue.",
+        "units": {"USD": [{"start": "2024-07-01", "end": "2025-06-30", "val": 360, "accn": "0000789019-25-000004", "fy": 2025, "fp": "FY", "form": "10-K", "filed": "2025-07-30", "frame": "CY2024"}]}
+      },
+      "OperatingIncomeLoss": {
+        "label": "Operating Income",
+        "description": "Income from operations.",
+        "units": {"USD": [{"start": "2024-07-01", "end": "2025-06-30", "val": 210, "accn": "0000789019-25-000004", "fy": 2025, "fp": "FY", "form": "10-K", "filed": "2025-07-30", "frame": "CY2024"}]}
+      },
+      "NetIncomeLoss": {
+        "label": "Net Income",
+        "description": "Net income or loss.",
+        "units": {"USD": [{"start": "2024-07-01", "end": "2025-06-30", "val": 175, "accn": "0000789019-25-000004", "fy": 2025, "fp": "FY", "form": "10-K", "filed": "2025-07-30", "frame": "CY2024"}]}
+      },
+      "ResearchAndDevelopmentExpense": {
+        "label": "Research and Development Expense",
+        "description": "Research and development expense.",
+        "units": {"USD": [{"start": "2024-07-01", "end": "2025-06-30", "val": 80, "accn": "0000789019-25-000004", "fy": 2025, "fp": "FY", "form": "10-K", "filed": "2025-07-30", "frame": "CY2024"}]}
+      },
+      "NetCashProvidedByUsedInOperatingActivities": {
+        "label": "Operating Cash Flow",
+        "description": "Net cash provided by operating activities.",
+        "units": {"USD": [{"start": "2024-07-01", "end": "2025-06-30", "val": 190, "accn": "0000789019-25-000004", "fy": 2025, "fp": "FY", "form": "10-K", "filed": "2025-07-30", "frame": "CY2024"}]}
+      },
+      "PaymentsToAcquirePropertyPlantAndEquipment": {
+        "label": "Capital Expenditures",
+        "description": "Payments to acquire property, plant and equipment.",
+        "units": {"USD": [{"start": "2024-07-01", "end": "2025-06-30", "val": 55, "accn": "0000789019-25-000004", "fy": 2025, "fp": "FY", "form": "10-K", "filed": "2025-07-30", "frame": "CY2024"}]}
+      }
+    }
+  }
+}

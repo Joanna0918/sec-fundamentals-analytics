@@ -1,0 +1,150 @@
+version: 2
+
+models:
+  - name: dim_company
+    description: Governed version-one company universe at one row per SEC CIK.
+    columns:
+      - name: company_key
+        data_tests: [not_null, unique]
+      - name: company_cik
+        data_tests: [not_null, unique]
+      - name: company_ticker
+        data_tests:
+          - not_null
+          - unique
+          - accepted_values:
+              arguments:
+                values: ['MSFT', 'AAPL', 'GOOGL', 'AMZN', 'META']
+
+  - name: dim_metric
+    description: Governed canonical metric catalog.
+    columns:
+      - name: metric_id
+        data_tests: [not_null, unique]
+      - name: metric_key
+        data_tests: [not_null, unique]
+      - name: expected_unit
+        data_tests: [not_null]
+
+  - name: dim_fiscal_period
+    description: Explicit company fiscal periods using the shortest valid reported quarter boundary.
+    columns:
+      - name: fiscal_period_key
+        data_tests: [not_null, unique]
+      - name: company_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_company')
+                field: company_key
+      - name: period_start_date
+        data_tests: [not_null]
+      - name: period_end_date
+        data_tests: [not_null]
+
+  - name: fct_filing
+    description: One filing per SEC accession, retaining original/amendment classification and lineage.
+    columns:
+      - name: filing_key
+        data_tests: [not_null, unique]
+      - name: company_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_company')
+                field: company_key
+      - name: accession_number
+        data_tests: [not_null, unique]
+      - name: source_snapshot
+        data_tests: [not_null]
+      - name: ingestion_run_id
+        data_tests: [not_null]
+
+  - name: fct_sec_fact
+    description: Every reported SEC fact with filing, snapshot, and duplicate-classification lineage.
+    columns:
+      - name: sec_fact_key
+        data_tests: [not_null, unique]
+      - name: company_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_company')
+                field: company_key
+      - name: filing_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_filing')
+                field: filing_key
+      - name: duplicate_classification
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['unique', 'exact_duplicate', 'conflicting_duplicate']
+      - name: source_snapshot
+        data_tests: [not_null]
+      - name: source_content_hash
+        data_tests: [not_null]
+      - name: ingestion_run_id
+        data_tests: [not_null]
+
+  - name: fact_duplicate_audit
+    description: Exact and conflicting source facts requiring downstream selection care.
+    columns:
+      - name: sec_fact_key
+        data_tests: [not_null, unique]
+
+  - name: fct_company_metric
+    description: One governed canonical metric per company, fiscal period, and filing.
+    columns:
+      - name: company_metric_key
+        data_tests: [not_null, unique]
+      - name: company_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_company')
+                field: company_key
+      - name: metric_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_metric')
+                field: metric_id
+      - name: fiscal_period_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_fiscal_period')
+                field: fiscal_period_key
+      - name: filing_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_filing')
+                field: filing_key
+      - name: unit
+        data_tests: [not_null]
+      - name: metric_value
+        data_tests: [not_null]
+      - name: value_source
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['direct', 'derived']
+      - name: contributor_fact_keys
+        data_tests: [not_null]
+      - name: source_snapshot
+        data_tests: [not_null]
+      - name: ingestion_run_id
+        data_tests: [not_null]

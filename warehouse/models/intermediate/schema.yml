@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: int_metric_mapping_rules
+    description: Typed, priority-ordered governed XBRL mappings.
+    columns:
+      - name: mapping_key
+        data_tests: [not_null, unique]
+
+  - name: int_metric_candidate_audit
+    description: Every reported fact evaluated against mapping, unit, form, duration, and conflict rules.
+    columns:
+      - name: candidate_key
+        data_tests: [not_null, unique]
+      - name: rejection_reason
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['unsupported_concept', 'company_mismatch', 'taxonomy_mismatch', 'unit_mismatch', 'form_mismatch', 'duration_mismatch', 'conflicting_fact', 'exact_duplicate_suppressed']
+              config:
+                where: "rejection_reason is not null"
+
+  - name: int_direct_metric_selection
+    description: One eligible annual or discrete-quarter candidate per metric and filing.
+    columns:
+      - name: candidate_key
+        data_tests: [not_null, unique]
+
+  - name: int_quarter_derivation_audit
+    description: Valid and refused Q2/Q3 cumulative and Q4 annual-minus-quarter calculations.
+    columns:
+      - name: derivation_method
+        data_tests: [not_null]
+      - name: contributor_fact_keys
+        data_tests: [not_null]
+
+  - name: int_free_cash_flow_candidates
+    description: Filing-compatible operating cash flow less capital expenditures.
+    columns:
+      - name: contributor_fact_keys
+        data_tests: [not_null]
+
+  - name: int_latest_company_metrics
+    description: Latest valid canonical metric per company and fiscal period with display metadata.
+    columns:
+      - name: company_metric_key
+        data_tests: [not_null, unique]
+      - name: fiscal_period_key
+        data_tests: [not_null]

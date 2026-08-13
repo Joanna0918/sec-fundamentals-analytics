@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: stg_filings
+    description: Typed and keyed filing records with complete raw lineage.
+    columns:
+      - name: filing_key
+        description: Stable hash of the filing accession.
+        data_tests: [not_null, unique]
+      - name: accession_number
+        description: Standardized SEC accession number.
+        data_tests: [not_null, unique]
+      - name: company_cik
+        data_tests: [not_null]
+      - name: company_ticker
+        data_tests: [not_null]
+      - name: form
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['10-K', '10-Q', '10-K/A', '10-Q/A']
+      - name: filed_date
+        data_tests: [not_null]
+      - name: report_date
+        data_tests: [not_null]
+      - name: source_snapshot
+        data_tests: [not_null]
+      - name: ingestion_run_id
+        data_tests: [not_null]
+
+  - name: stg_sec_facts
+    description: Typed reported facts; exact source duplicates remain separate rows.
+    columns:
+      - name: sec_fact_key
+        description: Stable fact identity including its exact-duplicate ordinal.
+        data_tests: [not_null, unique]
+      - name: accession_number
+        data_tests: [not_null]
+      - name: reported_value
+        data_tests: [not_null]
+      - name: period_end_date
+        data_tests: [not_null]
+      - name: source_snapshot
+        data_tests: [not_null]
+      - name: ingestion_run_id
+        data_tests: [not_null]
+
+  - name: stg_rejections
+    description: Typed normalization and validation outcomes.
+    columns:
+      - name: rejection_key
+        data_tests: [not_null, unique]
+      - name: reason_code
+        data_tests: [not_null]
+      - name: source_snapshot
+        data_tests: [not_null]

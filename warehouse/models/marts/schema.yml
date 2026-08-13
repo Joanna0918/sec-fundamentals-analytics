@@ -1,0 +1,82 @@
+version: 2
+
+models:
+  - name: mart_metric_lineage
+    description: Long-form latest metric values with complete mapping, derivation, filing, and snapshot lineage.
+    columns:
+      - name: company_metric_key
+        data_tests: [not_null, unique]
+      - name: source_snapshot
+        data_tests: [not_null]
+      - name: contributor_fact_keys
+        data_tests: [not_null]
+
+  - name: mart_company_quarterly
+    description: One row per company fiscal quarter, retaining explicit missing metrics.
+    columns:
+      - name: company_quarter_key
+        data_tests: [not_null, unique]
+      - name: company_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_company')
+                field: company_key
+      - name: fiscal_period
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Q1', 'Q2', 'Q3', 'Q4']
+
+  - name: mart_company_annual
+    description: One row per company fiscal year with approved metrics and null-safe ratios.
+    columns:
+      - name: company_year_key
+        data_tests: [not_null, unique]
+      - name: company_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_company')
+                field: company_key
+  - name: mart_data_quality
+    description: Coverage, freshness, rejection, conflict, derivation, and validation status by company and metric.
+    columns:
+      - name: data_quality_key
+        data_tests: [not_null, unique]
+      - name: company_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_company')
+                field: company_key
+      - name: metric_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_metric')
+                field: metric_id
+      - name: coverage_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['available', 'missing']
+      - name: validation_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['pass', 'warning']
+      - name: freshness_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['available', 'unavailable']
+      - name: dbt_validation_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['validated_by_dbt_build']

@@ -1,0 +1,57 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Generated SEC and warehouse data
+data/raw/**
+data/metadata/**
+data/parquet/**
+data/warehouse/**
+data/dagster/**
+!data/raw/.gitkeep
+!data/metadata/.gitkeep
+!data/parquet/.gitkeep
+!data/warehouse/.gitkeep
+*.duckdb
+*.duckdb.wal
+*.parquet
+
+# Curated, immutable live evidence bundle (keep generated data/ ignored above)
+!demo/live-2026-08-07/active.duckdb
+!demo/live-2026-08-07/parquet/**/*.parquet
+
+# Dagster and dbt
+.dagster/
+dagster_home/
+warehouse/target/
+warehouse/logs/
+warehouse/dbt_packages/
+warehouse/.user.yml
+
+# Node and frontend builds
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+*.tsbuildinfo
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
+
+# Local agent planning artifacts are not part of the portfolio deliverable
+docs/superpowers/

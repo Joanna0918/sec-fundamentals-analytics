@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "fixture_policy": {
+    "kind": "minimized_source_shaped",
+    "network_required": false,
+    "description": "SEC-shaped payloads reduced to the fields and cases required for deterministic tests. Numeric values and accession identifiers are normalized test data; these files are not raw source snapshots."
+  },
+  "fixtures": [
+    {
+      "path": "company_tickers_exchange/company_tickers_exchange.json",
+      "source": "company_tickers_exchange",
+      "company_ticker": null,
+      "cik": null,
+      "original_url": "https://www.sec.gov/files/company_tickers_exchange.json",
+      "retrieved_at": "2026-08-04T12:00:00-04:00",
+      "sha256": "914886d357a347d9f05c6e44fddc305b3d6f02ea924808bbb5df7a73533a7498",
+      "coverage": []
+    },
+    {
+      "path": "submissions/MSFT.json",
+      "source": "submissions",
+      "company_ticker": "MSFT",
+      "cik": "0000789019",
+      "original_url": "https://data.sec.gov/submissions/CIK0000789019.json",
+      "retrieved_at": "2026-08-04T12:00:00-04:00",
+      "sha256": "3c038f349148db7c4aec794e898e99edfbeec57c39b73226e9618b4bcd69f2c0",
+      "coverage": ["10-K", "10-Q"]
+    },
+    {
+      "path": "submissions/AAPL.json",
+      "source": "submissions",
+      "company_ticker": "AAPL",
+      "cik": "0000320193",
+      "original_url": "https://data.sec.gov/submissions/CIK0000320193.json",
+      "retrieved_at": "2026-08-04T12:00:00-04:00",
+      "sha256": "92b39995a74a3f0faa0e29b0b1af5286b0ed0307e751cf68b15b34add449729c",
+      "coverage": ["10-K", "10-Q"]
+    },
+    {
+      "path": "submissions/GOOGL.json",
+      "source": "submissions",
+      "company_ticker": "GOOGL",
+      "cik": "0001652044",
+      "original_url": "https://data.sec.gov/submissions/CIK0001652044.json",
+      "retrieved_at": "2026-08-04T12:00:00-04:00",
+      "sha256": "5792e37194c579404cd1403dacf47edc6489bef5ecfa9107ec7ed0703d20bcb7",
+      "coverage": ["10-K", "10-Q"]
+    },
+    {
+      "path": "submissions/AMZN.json",
+      "source": "submissions",
+      "company_ticker": "AMZN",
+      "cik": "0001018724",
+      "original_url": "https://data.sec.gov/submissions/CIK0001018724.json",
+      "retrieved_at": "2026-08-04T12:00:00-04:00",
+      "sha256": "baca5b09a457d9f5aae463240a377b8f3a0d5b2215990423fa0c98a73aa9cda2",
+      "coverage": ["10-K", "10-Q"]
+    },
+    {
+      "path": "submissions/META.json",
+      "source": "submissions",
+      "company_ticker": "META",
+      "cik": "0001326801",
+      "original_url": "https://data.sec.gov/submissions/CIK0001326801.json",
+      "retrieved_at": "2026-08-04T12:00:00-04:00",
+      "sha256": "8d978968fdffb19b5962705d6aa22e5c9254c3e18a15c237bfbffba986f70b50",
+      "coverage": ["10-K", "10-Q", "amendment"]
+    },
+    {
+      "path": "companyfacts/MSFT.json",
+      "source": "companyfacts",
+      "company_ticker": "MSFT",
+      "cik": "0000789019",
+      "original_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+      "retrieved_at": "2026-08-04T12:00:00-04:00",
+      "sha256": "9cf8041a9cb509fd5e5a4e415d0a210ca45c91d3bac7a6c325f1d2c33413ff8e",
+      "coverage": ["discrete_quarter", "year_to_date", "annual"]
+    },
+    {
+      "path": "companyfacts/AAPL.json",
+      "source": "companyfacts",
+      "company_ticker": "AAPL",
+      "cik": "0000320193",
+      "original_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+      "retrieved_at": "2026-08-04T12:00:00-04:00",
+      "sha256": "0ffc932b769bebaba5bef4567f951046886ebbec34720d73fcb1c760dc455853",
+      "coverage": ["annual"]
+    },
+    {
+      "path": "companyfacts/GOOGL.json",
+      "source": "companyfacts",
+      "company_ticker": "GOOGL",
+      "cik": "0001652044",
+      "original_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+      "retrieved_at": "2026-08-04T12:00:00-04:00",
+      "sha256": "4ffa9fe4fc52870fb93dc1f11222a535ec4f8654468f58d0d5c99b2553efa25a",
+      "coverage": ["discrete_quarter", "annual"]
+    },
+    {
+      "path": "companyfacts/AMZN.json",
+      "source": "companyfacts",
+      "company_ticker": "AMZN",
+      "cik": "0001018724",
+      "original_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001018724.json",
+      "retrieved_at": "2026-08-04T12:00:00-04:00",
+      "sha256": "6d2835752f967ddabaf7c98a196ac5ee115b2ae3f39ad4460f39c8632ef2811f",
+      "coverage": ["annual", "missing_metric", "exact_duplicate", "conflicting_fact"]
+    },
+    {
+      "path": "companyfacts/META.json",
+      "source": "companyfacts",
+      "company_ticker": "META",
+      "cik": "0001326801",
+      "original_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json",
+      "retrieved_at": "2026-08-04T12:00:00-04:00",
+      "sha256": "4d366fc33e169ea99624ced677118b4cc4434d9aec313c77308bfb315f1569c5",
+      "coverage": ["annual", "amendment", "rejected_unit"]
+    }
+  ]
+}

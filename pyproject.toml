@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sec-fundamentals-analytics"
+version = "0.1.0"
+description = "A local, reproducible SEC fundamentals analytics platform."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "dagster",
+    "dagster-dbt",
+    "dbt-core",
+    "dbt-duckdb",
+    "duckdb",
+    "fastapi",
+    "httpx",
+    "pyarrow",
+    "pydantic>=2",
+    "pyyaml",
+    "uvicorn[standard]",
+]
+
+[project.optional-dependencies]
+dev = [
+    "mypy",
+    "pip-tools",
+    "pytest",
+    "pytest-cov",
+    "pytest-mock",
+    "ruff",
+    "types-pyyaml",
+]
+
+[tool.setuptools.packages.find]
+include = ["api*", "ingestion*", "orchestration*", "scripts*"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-config --strict-markers"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+check_untyped_defs = true
+disallow_incomplete_defs = true
+no_implicit_optional = true
+show_error_codes = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = ["pyarrow", "pyarrow.*"]
+ignore_missing_imports = true
